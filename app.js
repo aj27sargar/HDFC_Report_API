@@ -1,7 +1,10 @@
-// app.js
 const express = require("express");
+const cors = require("cors"); // ✅ Import cors
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000; // ✅ Render gives its own port
+
+// ✅ Enable CORS for all origins (you can restrict later)
+app.use(cors());
 
 // Your JSON data
 const reportData = {
@@ -110,10 +113,11 @@ const reportData = {
     familyGroupEntityMapping: "NA"
   }
 };
+
+// Root route
 app.get("/", (req, res) => {
   res.json(reportData);
 });
-
 
 // Endpoint to serve the JSON
 app.get("/report", (req, res) => {
@@ -122,5 +126,5 @@ app.get("/report", (req, res) => {
 
 // Start server
 app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
+  console.log(`✅ Server running on http://localhost:${port}`);
 });
